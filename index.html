@@ -138,7 +138,7 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 70px 20px 40px;
         }
 
         .title {
@@ -176,7 +176,7 @@
             color: var(--gold);
             letter-spacing: 0.3em;
             text-transform: uppercase;
-            margin-bottom: 60px;
+            margin-bottom: 40px;
             opacity: 0.9;
         }
 
@@ -184,7 +184,7 @@
         .cookie-links {
             display: flex;
             flex-direction: column;
-            gap: 25px;
+            gap: 18px;
             align-items: center;
         }
 
@@ -264,8 +264,7 @@
 
         /* Footer */
         .footer {
-            position: absolute;
-            bottom: 30px;
+            margin-top: 50px;
             font-size: 0.9rem;
             color: rgba(245, 240, 232, 0.5);
             letter-spacing: 0.1em;
@@ -308,9 +307,52 @@
                 letter-spacing: 0.2em;
             }
         }
+
+        /* Tabs */
+        .tabs {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .tab {
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream);
+            text-decoration: none;
+            padding: 8px 20px;
+            border: 2px solid rgba(201, 162, 39, 0.5);
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover { border-color: var(--gold); background: rgba(155, 35, 53, 0.6); }
+
+        .tab.active {
+            background: var(--cranberry);
+            border-color: var(--gold);
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .tabs { right: 50%; transform: translateX(50%); top: 12px; }
+        }
     </style>
 </head>
 <body>
+    <!-- Tabs -->
+    <div class="tabs">
+        <a href="index.html" class="tab active">This Year</a>
+        <a href="archive.html" class="tab">Archive</a>
+    </div>
+
     <!-- Background overlay for hover images -->
     <div class="bg-overlay" id="bgOverlay"></div>
 
@@ -323,7 +365,6 @@
     </div>
     
     <!-- Globe Base -->
-    <div class="globe-base"></div>
 
     <!-- Decorative Ornaments -->
     <div class="ornament">🎄</div>
@@ -334,38 +375,44 @@
     <!-- Main Content -->
     <div class="content">
         <h1 class="title">Falcookie</h1>
-        <p class="subtitle">Merry Krampus</p>
+        <p class="subtitle">Merry Krampus · 2026</p>
         
         <nav class="cookie-links">
-            <a href="https://archive.is/sP7WW" 
-               class="cookie-link" 
-               data-bg="cookie1.jpg"
-               target="_blank">
-                Chocolate Crinkle
+            <a href="https://www.americastestkitchen.com/recipes/100440-gingerbread-eggnog-thumbprints"
+               class="cookie-link"
+               data-tint="#B5651D"
+               target="_blank" rel="noopener">
+                Gingerbread Eggnog Thumbprints
             </a>
-            <a href="https://www.wellmadebykiley.com/blog/cinnamon-roll-cheesecake-cookies#recipe=" 
-               class="cookie-link" 
-               data-bg="cookie2.jpg"
-               target="_blank">
-                Cinnamon Roll Cheesecake
+            <a href="https://www.americastestkitchen.com/recipes/16596-mocha-peppermint-mosaic-slice-and-bake-butter-cookies"
+               class="cookie-link"
+               data-tint="#6B3A2A"
+               target="_blank" rel="noopener">
+                Mocha Peppermint Mosaic Slice-and-Bake
             </a>
-            <a href="https://whatmollymade.com/orange-shortbread-cookies/" 
-               class="cookie-link" 
-               data-bg="cookie3.jpg"
-               target="_blank">
-                Orange Shortbread
+            <a href="https://www.bonappetit.com/recipe/peppermint-bark-rice-krispies-treats"
+               class="cookie-link"
+               data-tint="#C0394B"
+               target="_blank" rel="noopener">
+                Peppermint Bark Rice Krispies Treats
             </a>
-            <a href="https://archive.is/n4G0F" 
-               class="cookie-link" 
-               data-bg="cookie4.jpg"
-               target="_blank">
-                Dark and Stormy
+            <a href="https://cooking.nytimes.com/recipes/795558748-tiramisu-seven-layer-cookies"
+               class="cookie-link"
+               data-tint="#8A5A3C"
+               target="_blank" rel="noopener">
+                Tiramisu Seven-Layer Cookies
             </a>
-            <a href="https://www.audreys-table.com/whats-on-the-table/black-sesame-swirl-and-vanilla-white-chocolate-cookies" 
-               class="cookie-link" 
-               data-bg="cookie5.jpg"
-               target="_blank">
-               Black Sesame Swirl and Vanilla White Chocolate
+            <a href="https://www.kingarthurbaking.com/recipes/dubai-chocolate-cookies-recipe"
+               class="cookie-link"
+               data-tint="#4F7A3A"
+               target="_blank" rel="noopener">
+                Dubai Chocolate Cookies
+            </a>
+            <a href="https://www.bonappetit.com/recipe/hibiscus-lime-tiles"
+               class="cookie-link"
+               data-tint="#A3224F"
+               target="_blank" rel="noopener">
+                Hibiscus Lime Tiles
             </a>
         </nav>
 
@@ -373,8 +420,9 @@
     </div>
 
     <script>
-        // Cookie images for rotation
-        const cookieImages = ['cookie1.jpg', 'cookie2.jpg', 'cookie3.jpg', 'cookie4.jpg', 'cookie5.jpg'];
+        // Cookie tints for rotation (no photos yet this year)
+        const tints = Array.from(document.querySelectorAll('.cookie-link')).map(l => l.dataset.tint);
+        const cookieImages = tints.map(t => `radial-gradient(circle at 50% 50%, ${t} 0%, transparent 70%)`);
         let currentImageIndex = 0;
         let isHovering = false;
         let rotationInterval;
@@ -412,7 +460,7 @@
             const bgOverlay = document.getElementById('bgOverlay');
             
             // Set initial image and show it
-            bgOverlay.style.backgroundImage = `url('${cookieImages[currentImageIndex]}')`;
+            bgOverlay.style.backgroundImage = cookieImages[currentImageIndex];
             bgOverlay.classList.add('active');
             
             rotationInterval = setInterval(() => {
@@ -423,7 +471,7 @@
                     setTimeout(() => {
                         // Change image
                         currentImageIndex = (currentImageIndex + 1) % cookieImages.length;
-                        bgOverlay.style.backgroundImage = `url('${cookieImages[currentImageIndex]}')`;
+                        bgOverlay.style.backgroundImage = cookieImages[currentImageIndex];
                         
                         // Fade back in
                         bgOverlay.style.opacity = '';
@@ -440,15 +488,15 @@
             links.forEach(link => {
                 link.addEventListener('mouseenter', () => {
                     isHovering = true;
-                    const bgImage = link.getAttribute('data-bg');
-                    bgOverlay.style.backgroundImage = `url('${bgImage}')`;
-                    bgOverlay.style.opacity = '0.5'; // Slightly brighter on hover
+                    const t = link.dataset.tint;
+                    bgOverlay.style.backgroundImage = `radial-gradient(circle at 50% 50%, ${t} 0%, transparent 70%)`;
+                    bgOverlay.style.opacity = '0.7'; // Slightly brighter on hover
                 });
 
                 link.addEventListener('mouseleave', () => {
                     isHovering = false;
                     // Return to current rotation image
-                    bgOverlay.style.backgroundImage = `url('${cookieImages[currentImageIndex]}')`;
+                    bgOverlay.style.backgroundImage = cookieImages[currentImageIndex];
                     bgOverlay.style.opacity = '';
                 });
             });

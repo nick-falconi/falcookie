@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fal Cookie – Archive</title>
+    <title>Fal Cookie</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -138,7 +138,7 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 70px 20px 40px;
         }
 
         .title {
@@ -176,7 +176,7 @@
             color: var(--gold);
             letter-spacing: 0.3em;
             text-transform: uppercase;
-            margin-bottom: 60px;
+            margin-bottom: 40px;
             opacity: 0.9;
         }
 
@@ -184,7 +184,7 @@
         .cookie-links {
             display: flex;
             flex-direction: column;
-            gap: 25px;
+            gap: 18px;
             align-items: center;
         }
 
@@ -264,8 +264,7 @@
 
         /* Footer */
         .footer {
-            position: absolute;
-            bottom: 30px;
+            margin-top: 50px;
             font-size: 0.9rem;
             color: rgba(245, 240, 232, 0.5);
             letter-spacing: 0.1em;
@@ -350,8 +349,8 @@
 <body>
     <!-- Tabs -->
     <div class="tabs">
-        <a href="index.html" class="tab">This Year</a>
-        <a href="archive.html" class="tab active">Archive</a>
+        <a href="index.html" class="tab active">This Year</a>
+        <a href="../2025/archive.html" class="tab">Archive</a>
     </div>
 
     <!-- Background overlay for hover images -->
@@ -366,7 +365,6 @@
     </div>
     
     <!-- Globe Base -->
-    <div class="globe-base"></div>
 
     <!-- Decorative Ornaments -->
     <div class="ornament">🎄</div>
@@ -377,38 +375,44 @@
     <!-- Main Content -->
     <div class="content">
         <h1 class="title">Falcookie</h1>
-        <p class="subtitle">Merry Krampus</p>
+        <p class="subtitle">Merry Krampus · 2026</p>
         
         <nav class="cookie-links">
-            <a href="https://archive.is/sP7WW" 
-               class="cookie-link" 
-               data-bg="cookie1.jpg"
-               target="_blank">
-                Chocolate Crinkle
+            <a href="recipes/Gingerbread%20Eggnog%20Thumbprints%20_%20America%27s%20Test%20Kitchen.pdf"
+               class="cookie-link"
+               data-bg="pics/atk-gingerbread-eggnog.png"
+               target="_blank" rel="noopener">
+                Gingerbread Eggnog Thumbprints
             </a>
-            <a href="https://www.wellmadebykiley.com/blog/cinnamon-roll-cheesecake-cookies#recipe=" 
-               class="cookie-link" 
-               data-bg="cookie2.jpg"
-               target="_blank">
-                Cinnamon Roll Cheesecake
+            <a href="recipes/Mocha-Peppermint%20Mosaic%20Slice-and-Bake%20Butter%20Cookies%20_%20America%27s%20Test%20Kitchen.pdf"
+               class="cookie-link"
+               data-bg="pics/atk_mocha-peppermint-mosaic-slice-and-bake.png"
+               target="_blank" rel="noopener">
+                Mocha Peppermint Mosaic Slice-and-Bake
             </a>
-            <a href="https://whatmollymade.com/orange-shortbread-cookies/" 
-               class="cookie-link" 
-               data-bg="cookie3.jpg"
-               target="_blank">
-                Orange Shortbread
+            <a href="recipes/Peppermint-Bark%20Rice%20Krispies%20Treats%20Recipe%20_%20Bon%20App%C3%A9tit.pdf"
+               class="cookie-link"
+               data-bg="pics/20260909_BA_1226%20COOKIES_04_Peppermint%20Bark%20Rice%20Krispie%20Treats_0030_FINAL.webp"
+               target="_blank" rel="noopener">
+                Peppermint Bark Rice Krispies Treats
             </a>
-            <a href="https://archive.is/n4G0F" 
-               class="cookie-link" 
-               data-bg="cookie4.jpg"
-               target="_blank">
-                Dark and Stormy
+            <a href="recipes/Tiramis%C3%B9%20Seven-Layer%20Cookies%20Recipe.pdf"
+               class="cookie-link"
+               data-bg="pics/30FD-COOKIE-WEEKREX2-SS-Tiramisu-Seven-Layer-Cookies-2-fclh-superJumbo.webp"
+               target="_blank" rel="noopener">
+                Tiramisu Seven-Layer Cookies
             </a>
-            <a href="https://www.audreys-table.com/whats-on-the-table/black-sesame-swirl-and-vanilla-white-chocolate-cookies" 
-               class="cookie-link" 
-               data-bg="cookie5.jpg"
-               target="_blank">
-               Black Sesame Swirl and Vanilla White Chocolate
+            <a href="recipes/Dubai%20Chocolate%20Cookies%20Recipe%20_%20King%20Arthur%20Baking.pdf"
+               class="cookie-link"
+               data-bg="pics/Dubai-Stuffed-Cookie_Holiday-Cookie-Campaign_2026_LIFESTYLE_H_1022.avif"
+               target="_blank" rel="noopener">
+                Dubai Chocolate Cookies
+            </a>
+            <a href="recipes/Hibiscus%20Lime%20Tiles%20Recipe%20_%20Bon%20App%C3%A9tit.pdf"
+               class="cookie-link"
+               data-bg="pics/20260909_BA_1226%20COOKIES_02_Hibiscus%20Lime%20Shortbread_0071_FINAL.webp"
+               target="_blank" rel="noopener">
+                Hibiscus Lime Tiles
             </a>
         </nav>
 
@@ -417,7 +421,7 @@
 
     <script>
         // Cookie images for rotation
-        const cookieImages = ['cookie1.jpg', 'cookie2.jpg', 'cookie3.jpg', 'cookie4.jpg', 'cookie5.jpg'];
+        const cookieImages = Array.from(document.querySelectorAll('.cookie-link')).map(l => l.getAttribute('data-bg'));
         let currentImageIndex = 0;
         let isHovering = false;
         let rotationInterval;
